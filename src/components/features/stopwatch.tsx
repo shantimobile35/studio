@@ -56,7 +56,7 @@ export function StopwatchFeature() {
     <Card>
       <CardHeader><CardTitle>Stopwatch</CardTitle></CardHeader>
       <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-        <div className="text-8xl font-mono font-bold tracking-tighter">
+        <div className="text-7xl font-mono font-bold tracking-tighter">
           {formatTime(time)}
         </div>
         <div className="flex justify-center gap-4">
