@@ -1,3 +1,5 @@
+"use client"
+import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Globe, AlarmClock, Timer } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
@@ -5,10 +7,22 @@ import { WorldClock } from "@/components/features/world-clock"
 import { Alarms } from "@/components/features/alarms"
 import { TimerFeature } from "@/components/features/timer"
 import { StopwatchFeature } from "@/components/features/stopwatch"
+import { WelcomeModal } from "@/components/welcome-modal"
 
 export default function Home() {
+  const [showWelcome, setShowWelcome] = useState(false);
+
+  useEffect(() => {
+    const hasVisited = localStorage.getItem('hasVisitedYourClock');
+    if (!hasVisited) {
+      setShowWelcome(true);
+      localStorage.setItem('hasVisitedYourClock', 'true');
+    }
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
+      <WelcomeModal open={showWelcome} onOpenChange={setShowWelcome} />
       <AppHeader />
       <main className="flex-1 w-full max-w-4xl px-4 py-8 mx-auto sm:px-6 lg:px-8">
         <Tabs defaultValue="world-clock" className="w-full">
