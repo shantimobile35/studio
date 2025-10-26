@@ -56,26 +56,26 @@ export function StopwatchFeature() {
     <Card>
       <CardHeader><CardTitle>Stopwatch</CardTitle></CardHeader>
       <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-        <div className="text-5xl font-mono font-bold tracking-tighter">
+        <div className="text-6xl font-mono font-bold tracking-tighter">
           {formatTime(time)}
         </div>
-        <div className="flex w-full items-center justify-around">
-            <Button onClick={handleReset} variant="outline" size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1" disabled={isActive && time > 0}>
-                <RotateCcw className="h-5 w-5" />
-                <span>Reset</span>
+        <div className="flex w-full items-center justify-center gap-4">
+            <Button onClick={handleReset} variant="outline" size="icon" className="w-20 h-20 rounded-full" disabled={isActive && time > 0}>
+                <RotateCcw className="h-6 w-6" />
+                <span className="sr-only">Reset</span>
             </Button>
-            <Button onClick={handleLap} variant="secondary" size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1" disabled={!isActive}>
-                <Flag className="h-5 w-5" />
-                <span>Lap</span>
-            </Button>
-            <Button onClick={handleStartStop} size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1"
+            <Button onClick={handleStartStop} size="icon" className="w-24 h-24 rounded-full text-lg"
               style={{ 
                 backgroundColor: isActive ? 'hsl(var(--destructive))' : 'hsl(var(--primary))',
                 color: isActive ? 'hsl(var(--destructive-foreground))' : 'hsl(var(--primary-foreground))'
               }}
             >
-                {isActive ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
-                <span>{isActive ? 'Pause' : 'Start'}</span>
+                {isActive ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                <span className="sr-only">{isActive ? 'Pause' : 'Start'}</span>
+            </Button>
+            <Button onClick={handleLap} variant="secondary" size="icon" className="w-20 h-20 rounded-full" disabled={!isActive}>
+                <Flag className="h-6 w-6" />
+                <span className="sr-only">Lap</span>
             </Button>
         </div>
       </CardContent>

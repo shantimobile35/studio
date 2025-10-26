@@ -37,23 +37,16 @@ export function WorldClock() {
   const [times, setTimes] = useState<Record<string, TimeInfo> | null>(null);
 
   useEffect(() => {
-    // Initial fetch on mount (client-side only)
-    const initialTimes: Record<string, TimeInfo> = {};
-    timezones.forEach(({ tz }) => {
-      initialTimes[tz] = getTimeInZone(tz);
-    });
-    setTimes(initialTimes);
-    
-    // Update every second
-    const timerId = setInterval(() => {
-      setTimes(currentTimes => {
-        const newTimes = { ...currentTimes };
+    const updateTimes = () => {
+        const newTimes: Record<string, TimeInfo> = {};
         timezones.forEach(({ tz }) => {
-          newTimes[tz] = getTimeInZone(tz);
+            newTimes[tz] = getTimeInZone(tz);
         });
-        return newTimes as Record<string, TimeInfo>;
-      });
-    }, 1000);
+        setTimes(newTimes);
+    };
+
+    updateTimes(); // Initial fetch on mount
+    const timerId = setInterval(updateTimes, 1000); // Update every second
 
     return () => clearInterval(timerId);
   }, []);
