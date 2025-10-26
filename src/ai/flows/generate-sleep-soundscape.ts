@@ -54,7 +54,7 @@ const generateSleepSoundscapeFlow = ai.defineFlow(
     outputSchema: GenerateSleepSoundscapeOutputSchema,
   },
   async input => {
-    const { text: script } = await prompt(input);
+    const script = await prompt(input);
     const {media} = await ai.generate({
       model: ai.model('googleai/gemini-2.5-flash-preview-tts'),
       config: {
@@ -65,7 +65,7 @@ const generateSleepSoundscapeFlow = ai.defineFlow(
           },
         },
       },
-      prompt: script,
+      prompt: script.text,
     });
     if (!media) {
       throw new Error('no media returned');
