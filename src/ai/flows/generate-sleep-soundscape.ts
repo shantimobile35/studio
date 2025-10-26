@@ -38,8 +38,13 @@ export async function generateSleepSoundscape(
 const prompt = ai.definePrompt({
   name: 'generateSleepSoundscapePrompt',
   input: {schema: GenerateSleepSoundscapeInputSchema},
-  output: {schema: GenerateSleepSoundscapeOutputSchema},
-  prompt: `Generate a custom sleep soundscape based on the user's preferences. The soundscape type is: {{{soundscapeType}}}.  Respond in spoken audio form.  Ensure the audio is relaxing and promotes sleep. Do not include any speech.`,
+  prompt: `You are a sleep and relaxation expert. Your task is to generate a short, spoken-word guided meditation script that will help a user fall asleep.
+
+The user has selected the following theme for their sleep soundscape: {{{soundscapeType}}}.
+
+Based on this theme, create a calming and descriptive script. Use a soothing and gentle tone. Describe a peaceful scene. For example, if the theme is "Gentle Rain," you could describe the soft sound of rain on a windowpane and the feeling of being cozy indoors.
+
+Do not include any sound effects in your response, only the spoken script. The output of this prompt will be converted to audio. Keep the script to a few sentences.`,
 });
 
 const generateSleepSoundscapeFlow = ai.defineFlow(
@@ -100,4 +105,3 @@ async function toWav(
     writer.end();
   });
 }
-
