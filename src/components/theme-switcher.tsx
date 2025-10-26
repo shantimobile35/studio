@@ -3,9 +3,6 @@
 import { useState, useEffect } from "react";
 import { Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
 
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState("light");
@@ -39,20 +36,13 @@ export function ThemeSwitcher() {
   };
   
   if (!mounted) {
-    return (
-      <div className="flex items-center justify-between w-full px-2 py-1.5">
-        <span>Theme</span>
-        <div className="h-5 w-5" />
-      </div>
-    )
+    return <Button variant="ghost" size="icon" disabled className="h-9 w-9" />;
   }
 
   return (
-    <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-        <div className="flex items-center justify-between w-full" onClick={toggleTheme}>
-            <span>Toggle Theme</span>
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-        </div>
-    </DropdownMenuItem>
+    <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-9 w-9">
+      {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      <span className="sr-only">Toggle theme</span>
+    </Button>
   );
 }
