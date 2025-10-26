@@ -56,19 +56,19 @@ export function StopwatchFeature() {
     <Card>
       <CardHeader><CardTitle>Stopwatch</CardTitle></CardHeader>
       <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-        <div className="text-7xl font-mono font-bold tracking-tighter">
+        <div className="text-6xl font-mono font-bold tracking-tighter">
           {formatTime(time)}
         </div>
         <div className="flex justify-center gap-4">
           <Button onClick={handleReset} variant="outline" size="lg" disabled={isActive && time > 0}>
-            <RotateCcw className="mr-2 h-5 w-5" /> Reset
+            <RotateCcw className="mr-2 h-4 w-4" /> Reset
           </Button>
           <Button onClick={handleStartStop} size="lg">
-            {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
+            {isActive ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
             {isActive ? 'Pause' : 'Start'}
           </Button>
           <Button onClick={handleLap} variant="secondary" size="lg" disabled={!isActive}>
-            <Flag className="mr-2 h-5 w-5" /> Lap
+            <Flag className="mr-2 h-4 w-4" /> Lap
           </Button>
         </div>
       </CardContent>
