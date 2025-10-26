@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'ChronoZen',
+  title: 'your clock',
   description: 'Your personal time management and relaxation companion.',
 };
 
