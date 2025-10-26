@@ -18,25 +18,25 @@ type TimeInfo = {
     offset: string;
 };
 
-function getTimeInZone(tz: string): TimeInfo {
-  const now = new Date();
-  const time = now.toLocaleTimeString('en-US', {
-    timeZone: tz,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: true,
-  });
-  const date = now.toLocaleDateString('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' });
-  const offset = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).format(now).split(' ')[1];
-
-  return { time, date, offset };
-}
-
 export function WorldClock() {
   const [times, setTimes] = useState<Record<string, TimeInfo> | null>(null);
 
   useEffect(() => {
+    function getTimeInZone(tz: string): TimeInfo {
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-US', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+      });
+      const date = now.toLocaleDateString('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' });
+      const offset = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).format(now).split(' ')[1];
+
+      return { time, date, offset };
+    }
+
     const updateTimes = () => {
         const newTimes: Record<string, TimeInfo> = {};
         timezones.forEach(({ tz }) => {
