@@ -1,5 +1,6 @@
 "use client";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,7 +34,7 @@ function SubmitButton() {
 }
 
 export function SleepSounds() {
-  const [state, formAction] = useFormState(generateSound, initialState);
+  const [state, formAction] = useActionState(generateSound, initialState);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
