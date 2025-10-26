@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -56,20 +56,27 @@ export function StopwatchFeature() {
     <Card>
       <CardHeader><CardTitle>Stopwatch</CardTitle></CardHeader>
       <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-        <div className="text-6xl font-mono font-bold tracking-tighter">
+        <div className="text-5xl font-mono font-bold tracking-tighter">
           {formatTime(time)}
         </div>
-        <div className="flex justify-center gap-4">
-          <Button onClick={handleReset} variant="outline" size="lg" disabled={isActive && time > 0}>
-            <RotateCcw className="mr-2 h-4 w-4" /> Reset
-          </Button>
-          <Button onClick={handleStartStop} size="lg">
-            {isActive ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
-            {isActive ? 'Pause' : 'Start'}
-          </Button>
-          <Button onClick={handleLap} variant="secondary" size="lg" disabled={!isActive}>
-            <Flag className="mr-2 h-4 w-4" /> Lap
-          </Button>
+        <div className="flex w-full items-center justify-around">
+            <Button onClick={handleReset} variant="outline" size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1" disabled={isActive && time > 0}>
+                <RotateCcw className="h-5 w-5" />
+                <span>Reset</span>
+            </Button>
+            <Button onClick={handleLap} variant="secondary" size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1" disabled={!isActive}>
+                <Flag className="h-5 w-5" />
+                <span>Lap</span>
+            </Button>
+            <Button onClick={handleStartStop} size="icon" className="w-16 h-16 rounded-full flex flex-col items-center justify-center gap-1"
+              style={{ 
+                backgroundColor: isActive ? 'hsl(var(--destructive))' : 'hsl(var(--primary))',
+                color: isActive ? 'hsl(var(--destructive-foreground))' : 'hsl(var(--primary-foreground))'
+              }}
+            >
+                {isActive ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+                <span>{isActive ? 'Pause' : 'Start'}</span>
+            </Button>
         </div>
       </CardContent>
       {laps.length > 0 && (
