@@ -16,6 +16,7 @@ type TimeInfo = {
     time: string;
     date: string;
     offset: string;
+    ampm: string;
 };
 
 export function WorldClock() {
@@ -29,12 +30,18 @@ export function WorldClock() {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: true,
+        hour12: false,
       });
+      const ampm = now.toLocaleTimeString('en-US', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).slice(-2);
       const date = now.toLocaleDateString('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' });
       const offset = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).format(now).split(' ')[1];
 
-      return { time, date, offset };
+      return { time, date, offset, ampm };
     }
 
     const updateTimes = () => {
@@ -59,25 +66,31 @@ export function WorldClock() {
       <CardContent className="space-y-2">
         {timezones.map((zone, index) => (
           <div key={zone.tz}>
-            <div className="flex items-center justify-between p-2 rounded-lg transition-colors hover:bg-muted/50">
-              <div className="flex-1">
-                <p className="font-semibold">{zone.city}</p>
+            <div className="flex items-center justify-between p-2 rounded-lg">
+              <div>
+                <p className="font-semibold text-lg">{zone.city}</p>
                 {times ? (
                   <p className="text-sm text-muted-foreground">{times[zone.tz]?.date}</p>
                 ) : (
                   <Skeleton className="h-4 w-24 mt-1" />
                 )}
               </div>
-              <div className="text-right">
+              <div className="text-right flex items-end gap-2">
                 {times ? (
                   <>
-                    <p className="text-2xl font-mono tracking-wider font-bold">{times[zone.tz]?.time}</p>
-                    <p className="text-sm text-muted-foreground">{times[zone.tz]?.offset}</p>
+                    <p className="text-3xl font-mono tracking-wider font-bold">{times[zone.tz]?.time}</p>
+                    <div className="flex flex-col items-start w-14">
+                        <p className="font-semibold">{times[zone.tz]?.ampm}</p>
+                        <p className="text-sm text-muted-foreground">{times[zone.tz]?.offset}</p>
+                    </div>
                   </>
                 ) : (
                   <>
-                    <Skeleton className="h-7 w-32" />
-                    <Skeleton className="h-4 w-12 mt-1 ml-auto" />
+                    <Skeleton className="h-8 w-40" />
+                    <div className="flex flex-col items-start w-14">
+                      <Skeleton className="h-5 w-8" />
+                      <Skeleton className="h-4 w-12 mt-1" />
+                    </div>
                   </>
                 )}
               </div>
