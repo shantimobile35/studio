@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Globe, AlarmClock, Timer, Stopwatch, Bed } from "lucide-react"
+import { Globe, AlarmClock, Timer, Bed } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
 import { WorldClock } from "@/components/features/world-clock"
 import { Alarms } from "@/components/features/alarms"
@@ -27,7 +27,7 @@ export default function Home() {
               <span className="hidden sm:inline">Timer</span>
             </TabsTrigger>
             <TabsTrigger value="stopwatch">
-              <Stopwatch className="w-4 h-4 mr-1 sm:mr-2" />
+              <Timer className="w-4 h-4 mr-1 sm:mr-2" />
               <span className="hidden sm:inline">Stopwatch</span>
             </TabsTrigger>
             <TabsTrigger value="sleep-sounds">
