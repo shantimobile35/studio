@@ -1,14 +1,24 @@
 import { ThemeSwitcher } from "./theme-switcher";
 
 const AppIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-primary">
-        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-        <path d="m12 6 4 6-4 6"></path>
-    </svg>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-6 w-6 text-primary"
+  >
+    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+    <path d="m12 6 4 6-4 6"></path>
+  </svg>
 );
 
-
-export function AppHeader() {
+export function AppHeader({ children }: { children?: React.ReactNode }) {
   return (
     <header className="border-b sticky top-0 bg-background/95 backdrop-blur z-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,7 +29,10 @@ export function AppHeader() {
               your clock
             </h1>
           </div>
-          <ThemeSwitcher />
+          <div className="flex items-center gap-2">
+            <ThemeSwitcher />
+            {children}
+          </div>
         </div>
       </div>
     </header>
