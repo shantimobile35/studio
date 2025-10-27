@@ -7,27 +7,8 @@ import { WorldClock } from "@/components/features/world-clock";
 import { Alarms } from "@/components/features/alarms";
 import { TimerFeature } from "@/components/features/timer";
 import { StopwatchFeature } from "@/components/features/stopwatch";
-import { useUser } from "@/firebase/auth/use-user";
-import { Welcome } from "@/components/welcome";
 
 export default function Home() {
-  const { user, loading } = useUser();
-
-  if (loading) {
-    return (
-      <div className="flex flex-col min-h-screen bg-background text-foreground">
-        <AppHeader />
-        <main className="flex-1 flex items-center justify-center">
-          <div className="text-2xl">Loading...</div>
-        </main>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <Welcome />;
-  }
-
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <AppHeader />
