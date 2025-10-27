@@ -1,4 +1,6 @@
 import { ThemeSwitcher } from "./theme-switcher";
+import { UserNav } from "@/components/user-nav";
+import { useAuth } from "@/firebase";
 
 const AppIcon = () => (
   <svg
@@ -19,6 +21,7 @@ const AppIcon = () => (
 );
 
 export function AppHeader({ children }: { children?: React.ReactNode }) {
+  const auth = useAuth();
   return (
     <header className="border-b sticky top-0 bg-background/95 backdrop-blur z-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -31,6 +34,7 @@ export function AppHeader({ children }: { children?: React.ReactNode }) {
           </div>
           <div className="flex items-center gap-2">
             <ThemeSwitcher />
+            {auth && <UserNav />}
             {children}
           </div>
         </div>
