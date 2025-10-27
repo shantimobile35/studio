@@ -7,7 +7,7 @@ import { ReactNode, Suspense } from "react";
 
 import { AuthProvider } from "@/firebase/auth/auth-provider";
 import { FirestoreProvider } from "@/firebase/firestore/firestore-provider";
-import { useFirebaseApp, FirebaseAppProvider } from "@/firebase/use-firebase-app";
+import { FirebaseAppProvider } from "@/firebase/use-firebase-app";
 import { initializeFirebase } from ".";
 
 let app: FirebaseApp;
