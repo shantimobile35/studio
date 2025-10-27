@@ -8,6 +8,7 @@ const timezones = [
   { city: 'New York', tz: 'America/New_York', country: 'USA' },
   { city: 'London', tz: 'Europe/London', country: 'UK' },
   { city: 'Tokyo', tz: 'Asia/Tokyo', country: 'Japan' },
+  { city: 'Kolkata', tz: 'Asia/Kolkata', country: 'India' },
   { city: 'Sydney', tz: 'Australia/Sydney', country: 'Australia' },
   { city: 'Paris', tz: 'Europe/Paris', country: 'France' },
 ];
@@ -21,8 +22,15 @@ type TimeInfo = {
 
 export function WorldClock() {
   const [times, setTimes] = useState<Record<string, TimeInfo> | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+
     function getTimeInZone(tz: string): TimeInfo {
       const now = new Date();
       const time = now.toLocaleTimeString('en-US', {
@@ -52,11 +60,11 @@ export function WorldClock() {
         setTimes(newTimes);
     };
 
-    updateTimes(); // Initial fetch on mount
-    const timerId = setInterval(updateTimes, 1000); // Update every second
+    updateTimes(); 
+    const timerId = setInterval(updateTimes, 1000); 
 
     return () => clearInterval(timerId);
-  }, []);
+  }, [isClient]);
 
   return (
     <Card>
@@ -69,14 +77,14 @@ export function WorldClock() {
             <div className="flex items-center justify-between p-2 rounded-lg">
               <div>
                 <p className="font-semibold text-lg">{zone.city}</p>
-                {times ? (
+                {isClient && times ? (
                   <p className="text-sm text-muted-foreground">{times[zone.tz]?.date}</p>
                 ) : (
                   <Skeleton className="h-4 w-24 mt-1" />
                 )}
               </div>
               <div className="text-right flex items-end gap-2">
-                {times ? (
+                {isClient && times ? (
                   <>
                     <p className="text-3xl font-mono tracking-wider font-bold">{times[zone.tz]?.time}</p>
                     <div className="flex flex-col items-start w-14">
