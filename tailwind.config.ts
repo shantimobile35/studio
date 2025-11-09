@@ -10,8 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Playfair Display', 'serif'],
-        headline: ['Playfair Display', 'serif'],
+        body: ['Comic Neue', 'cursive'],
+        headline: ['Comic Neue', 'cursive'],
+        comic: ['Comic Neue', 'cursive'],
         code: ['monospace'],
       },
       colors: {
