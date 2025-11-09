@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes rgb-cycle {
+  0% {
+    --hue: 0;
+  }
+  100% {
+    --hue: 360;
+  }
+}
+
 @layer base {
   :root {
     --background: 48 33% 94%;
@@ -56,6 +65,29 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+  }
+  
+  .rgb-theme {
+    animation: rgb-cycle 10s linear infinite;
+    --background: var(--hue) 15% 10%;
+    --foreground: var(--hue) 15% 85%;
+    --card: var(--hue) 15% 15%;
+    --card-foreground: var(--hue) 15% 85%;
+    --popover: var(--hue) 15% 15%;
+    --popover-foreground: var(--hue) 15% 85%;
+    --primary: var(--hue) 80% 60%;
+    --primary-foreground: var(--hue) 80% 10%;
+    --secondary: var(--hue) 15% 25%;
+    --secondary-foreground: var(--hue) 15% 85%;
+    --muted: var(--hue) 15% 20%;
+    --muted-foreground: var(--hue) 15% 70%;
+    --accent: var(--hue) 15% 30%;
+    --accent-foreground: var(--hue) 15% 90%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--hue) 15% 25%;
+    --input: var(--hue) 15% 30%;
+    --ring: var(--hue) 80% 60%;
   }
 }
 

@@ -1,47 +1,55 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const themes = ["light", "dark", "rgb"];
 
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState("light");
   const [mounted, setMounted] = useState(false);
-  
+
   useEffect(() => {
     setMounted(true);
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (savedTheme && (savedTheme === 'dark' || savedTheme === 'light')) {
+    if (savedTheme && themes.includes(savedTheme)) {
       setTheme(savedTheme);
-    } else if (prefersDark) {
-      setTheme("dark");
+    } else {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (prefersDark) {
+        setTheme("dark");
+      }
     }
   }, []);
 
   useEffect(() => {
     if (mounted) {
+      document.documentElement.classList.remove("dark", "rgb-theme");
       if (theme === "dark") {
         document.documentElement.classList.add("dark");
-        localStorage.setItem("theme", "dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("theme", "light");
+      } else if (theme === "rgb") {
+        document.documentElement.classList.add("rgb-theme");
       }
+      localStorage.setItem("theme", theme);
     }
   }, [theme, mounted]);
 
   const toggleTheme = () => {
-    setTheme(prevTheme => (prevTheme === "dark" ? "light" : "dark"));
+    const currentIndex = themes.indexOf(theme);
+    const nextIndex = (currentIndex + 1) % themes.length;
+    setTheme(themes[nextIndex]);
   };
-  
+
   if (!mounted) {
     return <Button variant="ghost" size="icon" disabled className="h-9 w-9" />;
   }
 
   return (
     <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-9 w-9">
-      {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {theme === "light" && <Sun className="h-5 w-5" />}
+      {theme === "dark" && <Moon className="h-5 w-5" />}
+      {theme === "rgb" && <Palette className="h-5 w-5" />}
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
