@@ -25,7 +25,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <WelcomeModal open={isWelcomeModalOpen} onOpenChange={setIsWelcomeModalOpen} />
       <AppHeader />
-      <main className="flex-1 w-full max-w-4xl px-4 py-8 mx-auto sm:px-6 lg:px-8">
+      <main className="flex-1 w-full max-w-4xl px-4 py-8 mx-auto sm:px-6 lg:px-8 animate-fade-in">
         <Tabs defaultValue="world-clock" className="w-full">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="world-clock">
