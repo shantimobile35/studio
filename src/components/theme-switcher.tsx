@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sun, Moon, Palette, Sparkles } from "lucide-react";
+import { Sun, Moon, Palette, Sparkles, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const themes = ["light", "dark", "rgb", "space"];
+const themes = ["light", "dark", "rgb", "space", "digital"];
 
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState("light");
@@ -25,13 +25,15 @@ export function ThemeSwitcher() {
 
   useEffect(() => {
     if (mounted) {
-      document.documentElement.classList.remove("dark", "rgb-theme", "space-theme");
+      document.documentElement.classList.remove("dark", "rgb-theme", "space-theme", "digital-theme");
       if (theme === "dark") {
         document.documentElement.classList.add("dark");
       } else if (theme === "rgb") {
         document.documentElement.classList.add("rgb-theme");
       } else if (theme === "space") {
         document.documentElement.classList.add("space-theme");
+      } else if (theme === "digital") {
+        document.documentElement.classList.add("digital-theme");
       }
       localStorage.setItem("theme", theme);
     }
@@ -53,6 +55,7 @@ export function ThemeSwitcher() {
       {theme === "dark" && <Moon className="h-5 w-5" />}
       {theme === "rgb" && <Palette className="h-5 w-5" />}
       {theme === "space" && <Sparkles className="h-5 w-5" />}
+      {theme === "digital" && <Terminal className="h-5 w-5" />}
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
