@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { PlusCircle, Trash2, BellRing, Volume2, BellOff, PlayCircle, Music } from "lucide-react";
+import { PlusCircle, Trash2, BellRing, Volume2, BellOff, PlayCircle, Music, VolumeX } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -35,16 +35,16 @@ type Alarm = {
 
 const ALARM_TONES = [
   { name: 'Default Clock', url: 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg' },
-  { name: 'Short Beep', url: 'https://actions.google.com/sounds/v1/alarms/beep_short.ogg' },
+  { name: 'Loud Siren', url: 'https://actions.google.com/sounds/v1/emergency/siren_noise.ogg' },
   { name: 'Digital Watch', url: 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg' },
   { name: 'Classic Ring', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_short.ogg' },
-  { name: 'Phone Ring', url: 'https://actions.google.com/sounds/v1/alarms/phone_ringing_8.ogg' },
+  { name: 'Short Beep', url: 'https://actions.google.com/sounds/v1/alarms/beep_short.ogg' },
 ];
 
 export function Alarms() {
   const [alarms, setAlarms] = useState<Alarm[]>([
     { id: '1', time: '07:00', label: 'Wake up', enabled: true, tone: ALARM_TONES[0].url },
-    { id: '2', time: '09:00', label: 'Morning Meeting', enabled: false, tone: ALARM_TONES[1].url },
+    { id: '2', time: '09:00', label: 'Morning Meeting', enabled: false, tone: ALARM_TONES[2].url },
   ]);
 
   const [newTime, setNewTime] = useState("08:00");
@@ -56,9 +56,10 @@ export function Alarms() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Initialize audio with a default source
+    // Initialize audio with maximum volume
     audioRef.current = new Audio();
     audioRef.current.loop = true;
+    audioRef.current.volume = 1.0;
 
     return () => {
       if (audioRef.current) {
@@ -82,12 +83,13 @@ export function Alarms() {
         setRingingAlarm(activeAlarm);
         if (audioRef.current) {
           audioRef.current.src = activeAlarm.tone;
+          audioRef.current.volume = 1.0; // Ensure max volume
           audioRef.current.play().catch((error) => {
             console.warn("Audio playback failed. User interaction might be required.", error);
             toast({
               variant: "destructive",
               title: "Alarm Triggered!",
-              description: "The alarm is ringing, but sound was blocked. Click 'STOP' or interact with the page.",
+              description: "The alarm is ringing, but sound was blocked. Click 'STOP' to unmute.",
             });
           });
         }
@@ -119,6 +121,7 @@ export function Alarms() {
     const urlToTest = toneUrl || ALARM_TONES[0].url;
     if (audioRef.current) {
       audioRef.current.src = urlToTest;
+      audioRef.current.volume = 1.0; // Test at full volume
       audioRef.current.play().then(() => {
         setTimeout(() => {
           if (audioRef.current && !ringingAlarm) {
@@ -127,14 +130,14 @@ export function Alarms() {
           }
         }, 2000);
         toast({
-          title: "Audio Working",
-          description: "Sound test successful! Audio playback is now enabled.",
+          title: "Volume Test",
+          description: "Playing at 100% volume.",
         });
       }).catch(() => {
         toast({
           variant: "destructive",
           title: "Audio Blocked",
-          description: "Please interact with the page first (click anywhere) to allow sound.",
+          description: "Please click anywhere on the page to allow sound playback.",
         });
       });
     }
@@ -175,7 +178,7 @@ export function Alarms() {
               <BellRing className="h-12 w-12 animate-bounce" />
               <div>
                 <CardTitle className="text-4xl">ALARM: {ringingAlarm.time}</CardTitle>
-                <p className="text-xl opacity-90">{ringingAlarm.label}</p>
+                <p className="text-xl opacity-90">{ringingAlarm.label} - MAX VOLUME</p>
               </div>
             </div>
             <Button size="lg" variant="destructive" onClick={stopAlarm} className="text-xl px-10 h-20 shadow-xl hover:scale-105 transition-transform">
@@ -191,11 +194,11 @@ export function Alarms() {
             <CardTitle className="flex items-center gap-2">
               <Volume2 className="h-5 w-5 text-primary" /> Alarms
             </CardTitle>
-            <p className="text-sm text-muted-foreground">Set your wake-up calls with custom tones.</p>
+            <p className="text-sm text-muted-foreground">Wake-up calls are set to maximum volume.</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => testSound()} title="Test your speakers">
-              <PlayCircle className="mr-2 h-4 w-4" /> Test Sound
+            <Button variant="outline" size="sm" onClick={() => testSound()} title="Test volume">
+              <Volume2 className="mr-2 h-4 w-4" /> Test Volume
             </Button>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
@@ -204,7 +207,7 @@ export function Alarms() {
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Add New Alarm</DialogTitle>
-                  <DialogDescription>Set the time, label, and choose a wake-up tone.</DialogDescription>
+                  <DialogDescription>Alarms will ring at 100% device volume.</DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid grid-cols-4 items-center gap-4">
@@ -275,7 +278,7 @@ export function Alarms() {
             </div>
           ) : (
             <div className="text-center text-muted-foreground py-16 border-2 border-dashed rounded-xl flex flex-col items-center gap-2">
-              <BellRing className="h-8 w-8 opacity-20" />
+              <VolumeX className="h-8 w-8 opacity-20" />
               <p>No alarms scheduled.</p>
             </div>
           )}
