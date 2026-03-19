@@ -34,26 +34,37 @@ type Alarm = {
 };
 
 const ALARM_TONES = [
+  // Classic Alarms
   { name: 'Default Clock', url: 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg' },
   { name: 'Loud Siren', url: 'https://actions.google.com/sounds/v1/emergency/siren_noise.ogg' },
   { name: 'Digital Watch', url: 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg' },
   { name: 'Classic Ring', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_short.ogg' },
+  
+  // Songs & Instrumental
+  { name: 'Peaceful Flute (Song)', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+  { name: 'Morning Raga (Instrumental)', url: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Raga_Bhairavi_Alap.ogg' },
+  { name: 'Acoustic Guitar', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+  
+  // Bhajans & Spiritual
+  { name: 'Gayatri Mantra', url: 'https://archive.org/download/GayatriMantra_201602/Gayatri%20Mantra.mp3' },
+  { name: 'Krishna Bhajan (Govinda)', url: 'https://archive.org/download/GovindaHareKrishna/Govinda%20Hare%20Krishna.mp3' },
+  { name: 'Om Chanting (Meditation)', url: 'https://archive.org/download/OmChanting/OmChanting.mp3' },
+  { name: 'Temple Bells', url: 'https://actions.google.com/sounds/v1/foley/temple_bell_clapper.ogg' },
+
+  // Other Tones
   { name: 'Short Beep', url: 'https://actions.google.com/sounds/v1/alarms/beep_short.ogg' },
-  { name: 'Oscillator Buzz', url: 'https://actions.google.com/sounds/v1/alarms/oscillator_beeping.ogg' },
   { name: 'Phone Ringing', url: 'https://actions.google.com/sounds/v1/office/phone_ringing.ogg' },
-  { name: 'Stutter Alert', url: 'https://actions.google.com/sounds/v1/science_fiction/stutter_alarm.ogg' },
-  { name: 'Long Mechanical', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_long.ogg' },
 ];
 
 export function Alarms() {
   const [alarms, setAlarms] = useState<Alarm[]>([
-    { id: '1', time: '07:00', label: 'Wake up', enabled: true, tone: ALARM_TONES[0].url },
+    { id: '1', time: '07:00', label: 'Wake up', enabled: true, tone: ALARM_TONES[7].url },
     { id: '2', time: '09:00', label: 'Morning Meeting', enabled: false, tone: ALARM_TONES[2].url },
   ]);
 
   const [newTime, setNewTime] = useState("08:00");
   const [newLabel, setNewLabel] = useState("");
-  const [newTone, setNewTone] = useState(ALARM_TONES[0].url);
+  const [newTone, setNewTone] = useState(ALARM_TONES[7].url);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [ringingAlarm, setRingingAlarm] = useState<Alarm | null>(null);
   
@@ -198,7 +209,7 @@ export function Alarms() {
             <CardTitle className="flex items-center gap-2">
               <Volume2 className="h-5 w-5 text-primary" /> Alarms
             </CardTitle>
-            <p className="text-sm text-muted-foreground">Wake-up calls are set to maximum volume. Use "Test Volume" to unblock sounds.</p>
+            <p className="text-sm text-muted-foreground">Wake-up to Songs, Bhajans, or Classic Tones at max volume.</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => testSound()} title="Test volume and unblock audio">
@@ -208,7 +219,7 @@ export function Alarms() {
               <DialogTrigger asChild>
                 <Button size="sm"><PlusCircle className="mr-2 h-4 w-4" /> Add Alarm</Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className="max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Add New Alarm</DialogTitle>
                   <DialogDescription>Alarms will ring at 100% device volume.</DialogDescription>
@@ -220,7 +231,7 @@ export function Alarms() {
                   </div>
                   <div className="grid grid-cols-4 items-center gap-4">
                     <Label htmlFor="label" className="text-right">Label</Label>
-                    <Input id="label" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Alarm" className="col-span-3" />
+                    <Input id="label" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Morning Prayers" className="col-span-3" />
                   </div>
                   <div className="grid grid-cols-4 items-center gap-4">
                     <Label htmlFor="tone" className="text-right">Tone</Label>
@@ -229,7 +240,7 @@ export function Alarms() {
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select a tone" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="max-h-60 overflow-y-auto">
                           {ALARM_TONES.map((tone) => (
                             <SelectItem key={tone.url} value={tone.url}>
                               {tone.name}
