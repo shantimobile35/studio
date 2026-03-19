@@ -39,6 +39,10 @@ const ALARM_TONES = [
   { name: 'Digital Watch', url: 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg' },
   { name: 'Classic Ring', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_short.ogg' },
   { name: 'Short Beep', url: 'https://actions.google.com/sounds/v1/alarms/beep_short.ogg' },
+  { name: 'Oscillator Buzz', url: 'https://actions.google.com/sounds/v1/alarms/oscillator_beeping.ogg' },
+  { name: 'Phone Ringing', url: 'https://actions.google.com/sounds/v1/office/phone_ringing.ogg' },
+  { name: 'Stutter Alert', url: 'https://actions.google.com/sounds/v1/science_fiction/stutter_alarm.ogg' },
+  { name: 'Long Mechanical', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_long.ogg' },
 ];
 
 export function Alarms() {
@@ -128,16 +132,16 @@ export function Alarms() {
             audioRef.current.pause();
             audioRef.current.currentTime = 0;
           }
-        }, 2000);
+        }, 3000);
         toast({
           title: "Volume Test",
-          description: "Playing at 100% volume.",
+          description: "Playing at 100% volume. This also allows alarms to play automatically.",
         });
       }).catch(() => {
         toast({
           variant: "destructive",
           title: "Audio Blocked",
-          description: "Please click anywhere on the page to allow sound playback.",
+          description: "Please click 'Test Volume' again or click anywhere to allow sound.",
         });
       });
     }
@@ -194,10 +198,10 @@ export function Alarms() {
             <CardTitle className="flex items-center gap-2">
               <Volume2 className="h-5 w-5 text-primary" /> Alarms
             </CardTitle>
-            <p className="text-sm text-muted-foreground">Wake-up calls are set to maximum volume.</p>
+            <p className="text-sm text-muted-foreground">Wake-up calls are set to maximum volume. Use "Test Volume" to unblock sounds.</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => testSound()} title="Test volume">
+            <Button variant="outline" size="sm" onClick={() => testSound()} title="Test volume and unblock audio">
               <Volume2 className="mr-2 h-4 w-4" /> Test Volume
             </Button>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
