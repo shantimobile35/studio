@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { PlusCircle, Trash2, BellRing, Volume2, BellOff, PlayCircle } from "lucide-react";
+import { PlusCircle, Trash2, BellRing, Volume2, BellOff, PlayCircle, Music } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +16,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 
 type Alarm = {
@@ -23,24 +30,34 @@ type Alarm = {
   time: string;
   label: string;
   enabled: boolean;
+  tone: string;
 };
+
+const ALARM_TONES = [
+  { name: 'Default Clock', url: 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg' },
+  { name: 'Short Beep', url: 'https://actions.google.com/sounds/v1/alarms/beep_short.ogg' },
+  { name: 'Digital Watch', url: 'https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg' },
+  { name: 'Classic Ring', url: 'https://actions.google.com/sounds/v1/alarms/mechanical_clock_ringing_short.ogg' },
+  { name: 'Phone Ring', url: 'https://actions.google.com/sounds/v1/alarms/phone_ringing_8.ogg' },
+];
 
 export function Alarms() {
   const [alarms, setAlarms] = useState<Alarm[]>([
-    { id: '1', time: '07:00', label: 'Wake up', enabled: true },
-    { id: '2', time: '09:00', label: 'Morning Meeting', enabled: false },
+    { id: '1', time: '07:00', label: 'Wake up', enabled: true, tone: ALARM_TONES[0].url },
+    { id: '2', time: '09:00', label: 'Morning Meeting', enabled: false, tone: ALARM_TONES[1].url },
   ]);
 
   const [newTime, setNewTime] = useState("08:00");
   const [newLabel, setNewLabel] = useState("");
+  const [newTone, setNewTone] = useState(ALARM_TONES[0].url);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [ringingAlarm, setRingingAlarm] = useState<Alarm | null>(null);
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Initialize audio
-    audioRef.current = new Audio('https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg');
+    // Initialize audio with a default source
+    audioRef.current = new Audio();
     audioRef.current.loop = true;
 
     return () => {
@@ -64,6 +81,7 @@ export function Alarms() {
       if (activeAlarm && !ringingAlarm) {
         setRingingAlarm(activeAlarm);
         if (audioRef.current) {
+          audioRef.current.src = activeAlarm.tone;
           audioRef.current.play().catch((error) => {
             console.warn("Audio playback failed. User interaction might be required.", error);
             toast({
@@ -97,8 +115,10 @@ export function Alarms() {
     setRingingAlarm(null);
   };
 
-  const testSound = () => {
+  const testSound = (toneUrl?: string) => {
+    const urlToTest = toneUrl || ALARM_TONES[0].url;
     if (audioRef.current) {
+      audioRef.current.src = urlToTest;
       audioRef.current.play().then(() => {
         setTimeout(() => {
           if (audioRef.current && !ringingAlarm) {
@@ -127,6 +147,7 @@ export function Alarms() {
       time: newTime,
       label: newLabel || "Alarm",
       enabled: true,
+      tone: newTone,
     };
     setAlarms([...alarms, newAlarm].sort((a,b) => a.time.localeCompare(b.time)));
     setNewLabel("");
@@ -139,6 +160,10 @@ export function Alarms() {
   
   const deleteAlarm = (id: string) => {
     setAlarms(alarms.filter(alarm => alarm.id !== id));
+  };
+
+  const getToneName = (url: string) => {
+    return ALARM_TONES.find(t => t.url === url)?.name || 'Unknown Tone';
   };
 
   return (
@@ -166,10 +191,10 @@ export function Alarms() {
             <CardTitle className="flex items-center gap-2">
               <Volume2 className="h-5 w-5 text-primary" /> Alarms
             </CardTitle>
-            <p className="text-sm text-muted-foreground">Set your wake-up calls.</p>
+            <p className="text-sm text-muted-foreground">Set your wake-up calls with custom tones.</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={testSound} title="Test your speakers">
+            <Button variant="outline" size="sm" onClick={() => testSound()} title="Test your speakers">
               <PlayCircle className="mr-2 h-4 w-4" /> Test Sound
             </Button>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -179,7 +204,7 @@ export function Alarms() {
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Add New Alarm</DialogTitle>
-                  <DialogDescription>Set the time and a label for your new alarm.</DialogDescription>
+                  <DialogDescription>Set the time, label, and choose a wake-up tone.</DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid grid-cols-4 items-center gap-4">
@@ -189,6 +214,26 @@ export function Alarms() {
                   <div className="grid grid-cols-4 items-center gap-4">
                     <Label htmlFor="label" className="text-right">Label</Label>
                     <Input id="label" value={newLabel} onChange={(e) => setNewLabel(e.target.value)} placeholder="Alarm" className="col-span-3" />
+                  </div>
+                  <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="tone" className="text-right">Tone</Label>
+                    <div className="col-span-3 flex gap-2">
+                      <Select value={newTone} onValueChange={setNewTone}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select a tone" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {ALARM_TONES.map((tone) => (
+                            <SelectItem key={tone.url} value={tone.url}>
+                              {tone.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <Button variant="outline" size="icon" onClick={() => testSound(newTone)} title="Test selected tone">
+                        <PlayCircle className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
                 <DialogFooter>
@@ -203,9 +248,15 @@ export function Alarms() {
             <div className="space-y-4">
               {alarms.map(alarm => (
                 <div key={alarm.id} className={`flex items-center justify-between p-4 rounded-xl border transition-all ${alarm.enabled ? 'bg-card shadow-sm border-primary/20' : 'bg-muted/30 border-transparent opacity-60'}`}>
-                  <div>
+                  <div className="flex flex-col">
                     <p className={`text-4xl font-bold font-mono ${!alarm.enabled ? 'text-muted-foreground/50' : ''}`}>{alarm.time}</p>
-                    <p className={`text-sm mt-1 ${!alarm.enabled ? 'text-muted-foreground/50' : 'text-muted-foreground'}`}>{alarm.label}</p>
+                    <div className="flex items-center gap-2 mt-1">
+                      <p className={`text-sm ${!alarm.enabled ? 'text-muted-foreground/50' : 'text-muted-foreground'}`}>{alarm.label}</p>
+                      <span className="text-muted-foreground opacity-30">•</span>
+                      <p className="text-[10px] flex items-center gap-1 text-muted-foreground uppercase font-medium">
+                        <Music className="h-3 w-3" /> {getToneName(alarm.tone)}
+                      </p>
+                    </div>
                   </div>
                   <div className="flex items-center gap-6">
                     <div className="flex flex-col items-center gap-1">
